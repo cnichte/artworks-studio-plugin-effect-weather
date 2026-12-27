@@ -1,0 +1,15 @@
+{
+  "name": "@artworks-studio/artworks-studio-plugin-effect-weather",
+  "version": "0.1.0",
+  "type": "module",
+  "private": false,
+  "description": "Public rain and flying particle scene-effect plugins.",
+  "main": "./dist/index.js",
+  "exports": { ".": "./dist/index.js" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cnichte/artworks-studio-plugin-effect-weather.git"
+  },
+  "files": ["src", "dist", "manifest.json", "README.md"]
+}

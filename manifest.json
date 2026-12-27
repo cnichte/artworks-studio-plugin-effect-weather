@@ -1,0 +1,16 @@
+{
+  "$schema": "https://artworks.studio/schemas/plugin-manifest.json",
+  "id": "artworks-studio-plugin-effect-weather",
+  "name": "Scene Weather",
+  "version": "0.1.0",
+  "minAppVersion": "0.11.0",
+  "description": "Rain and flying particle scene effects.",
+  "author": "Art.Works! Studio",
+  "contributes": {
+    "sceneEffects": [
+      { "id": "scene-rain", "provider": "./dist/index.js" },
+      { "id": "scene-particles", "provider": "./dist/index.js" }
+    ]
+  },
+  "permissions": []
+}
