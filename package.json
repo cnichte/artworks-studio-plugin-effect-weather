@@ -4,8 +4,8 @@
   "type": "module",
   "private": false,
   "description": "Public rain and flying particle scene-effect plugins.",
-  "main": "./dist/index.js",
-  "exports": { ".": "./dist/index.js" },
+  "main": "./dist/sandbox.js",
+  "exports": { ".": "./dist/sandbox.js" },
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -6,10 +6,15 @@
   "minAppVersion": "0.11.0",
   "description": "Rain and flying particle scene effects.",
   "author": "Art.Works! Studio",
+  "runtime": {
+    "sandbox": {
+      "sceneEffects": "./dist/sandbox.js"
+    }
+  },
   "contributes": {
     "sceneEffects": [
-      { "id": "scene-rain", "provider": "./dist/index.js" },
-      { "id": "scene-particles", "provider": "./dist/index.js" }
+      { "id": "scene-rain", "provider": "./dist/sandbox.js" },
+      { "id": "scene-particles", "provider": "./dist/sandbox.js" }
     ]
   },
   "permissions": []
