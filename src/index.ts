@@ -1,5 +1,6 @@
 import {
   generateViewerEnvironmentContentCells,
+  resolveViewerEnvironmentCellSize,
   type ViewerEnvironmentAreaBounds,
   type ViewerEnvironmentAreaSpec
 } from '@carstennichte/artworks-3d-viewer-runtime/scene-effects'
@@ -103,13 +104,13 @@ function createParticles(
   const speed = typeof config.speed === 'number' ? Math.max(0, config.speed) : (kind === 'rain' ? 8 : 1.2)
   const size = typeof config.size === 'number' ? Math.max(0.01, config.size) : (kind === 'rain' ? 0.025 : 0.06)
   const area = instance.area ?? { mode: 'all', weight: 1, includes: [], excludes: [] }
-  const qualityRatio = context.qualityLevel === 'high' ? 1 : context.qualityLevel === 'medium' ? 0.65 : 0.35
+  const qualityRatio = context.qualityLevel === 'high' ? 1 : context.qualityLevel === 'medium' ? 0.45 : 0.17
   const countLimit = context.qualityLevel === 'high' ? 2200 : context.qualityLevel === 'medium' ? 1100 : 420
   const cells = generateViewerEnvironmentContentCells(
     segment,
     area,
     { seed, instanceId: instance.instanceId, segmentId: context.environmentSegment?.segmentId ?? 'flat-segment' },
-    kind === 'rain' ? 1.8 : 2.4,
+    resolveViewerEnvironmentCellSize(segment, kind === 'rain' ? 1.8 : 2.4, 2200),
     qualityRatio
   ).slice(0, countLimit)
   const particles = cells.flatMap((cell, index) => {
